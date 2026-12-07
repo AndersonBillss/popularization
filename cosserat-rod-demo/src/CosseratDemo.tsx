@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { MutableRefObject } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Grid } from '@react-three/drei'
 import * as THREE from 'three'
 import { buildScenario } from './physics/scenarios'
 import { stepStableCosserat } from './physics/stableCosserat'
@@ -275,11 +274,6 @@ function Stage({ rod, simulation, dragRef, orbitRef, maxPull, onDragChange }: {
       <hemisphereLight args={[0xf4f7ef, 0x8b9d88, 1.5]} />
       <directionalLight position={[-3, 7, 5]} intensity={2.4} color={0xffffff} />
       <directionalLight position={[4, 3, -6]} intensity={1.3} color={0x6b986f} />
-      <mesh rotation-x={-Math.PI / 2} position={[0, -1.45, 0]}>
-        <planeGeometry args={[40, 40]} />
-        <meshStandardMaterial color="#f2f5ef" roughness={0.94} />
-      </mesh>
-      <Grid args={[12, 12]} cellColor="#d9e3d5" sectionColor="#b6c68f" position={[0, -1.43, 0]} fadeDistance={12} infiniteGrid />
       <mesh position={[0, 4.02, 0]}>
         <boxGeometry args={[0.46, 0.17, 0.46]} />
         <meshStandardMaterial color="#b6c68f" roughness={0.4} />
@@ -359,9 +353,10 @@ export default function CosseratDemo() {
     <div className="cosserat-app">
       <div className="rod-demo-head">
         <div className="rod-title">Cosserat rod</div>
+              <div className="cosserat-credit">Stable Cosserat Rods ? Hsu, Wang, Wu &amp; Yuksel ? <a href="https://github.com/jerry060599/YarnBall" target="_blank" rel="noreferrer">Original implementation</a> ? <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></div>
       </div>
       <div className="rod-controls">
-        <span className="rod-state"><i /><span>{fault ? 'Solver stopped' : paused ? 'Simulation paused' : dragging ? 'Link selected' : 'Simulation running'}</span></span>
+        <span className="rod-state"><i /><span>{fault ? 'Solver stopped' : paused ? 'Simulation paused' : 'Simulation running'}</span></span>
         <span className="rod-drag-hint">Drag a link to bend the rod.</span>
         <div>
           <button className="rod-button primary" onClick={() => { setPaused(v => !v); setFault('') }}>{paused ? 'Resume' : 'Pause'}</button>
@@ -376,7 +371,7 @@ export default function CosseratDemo() {
         </div>
         <div className="rod-legend"><span><i /> Cosserat centerline</span><span><i className="fixed" /> fixed root</span></div>
       </div>
-      <div className="cosserat-credit">Stable Cosserat Rods ? Hsu, Wang, Wu &amp; Yuksel ? <a href="https://github.com/jerry060599/YarnBall" target="_blank" rel="noreferrer">Original implementation</a> ? <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></div>
+
     </div>
   )
 }

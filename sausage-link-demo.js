@@ -25,9 +25,6 @@ camera.updateProjectionMatrix();
 scene.add(new THREE.HemisphereLight(0xf3f7ed, 0x899985, 1.6));
 const key = new THREE.DirectionalLight(0xffffff, 2.3); key.position.set(-3, 8, 5); scene.add(key);
 const rim = new THREE.DirectionalLight(0xb6c68f, 1.6); rim.position.set(4, 3, -6); scene.add(rim);
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0xf6f8f3, roughness: 0.94 }));
-floor.rotation.x = -Math.PI / 2; floor.position.y = -0.28; scene.add(floor);
-const grid = new THREE.GridHelper(16, 32, 0xb4c5ae, 0xd7e0d2); grid.position.y = -0.265; scene.add(grid);
 const anchor = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.17, 0.46), new THREE.MeshStandardMaterial({ color: 0xb6c68f, roughness: 0.48 }));
 anchor.position.set(0, 4.02, 0); scene.add(anchor);
 const anchorStem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.22, 12), new THREE.MeshStandardMaterial({ color: 0x3e6b50 }));
@@ -238,8 +235,7 @@ try {
   system = jolt.GetPhysicsSystem(); bodyInterface = system.GetBodyInterface();
   const solverSettings = system.GetPhysicsSettings(); solverSettings.mNumPositionSteps = 10; solverSettings.mNumVelocitySteps = 8;
   system.SetPhysicsSettings(solverSettings);
-  const ground = addBody(new Jolt.BoxShape(new Jolt.Vec3(25, 0.1, 25), 0.02, null), [0, -0.38, 0], Jolt.EMotionType_Static, L_STATIC);
-  ground.SetFriction(0.8); buildRod(); $('rod-loading').style.display = 'none'; update();
+  buildRod(); $('rod-loading').style.display = 'none'; update();
 } catch (error) {
   $('rod-loading').style.display = 'none'; $('rod-error').style.display = 'block';
   $('rod-error').textContent = `Could not start the physics engine: ${error.message}`;

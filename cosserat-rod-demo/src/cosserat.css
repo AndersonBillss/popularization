@@ -4,6 +4,6 @@
 .cosserat-app .canvas-wrap { position: absolute; inset: 0; }
 .cosserat-app .canvas-wrap canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .cosserat-app .rod-legend { z-index: 1; }
-.cosserat-app .cosserat-credit { margin-top: 8px; color: #59685d; font-size: 10px; text-align: right; }
+.cosserat-app .cosserat-credit { align-self: center; color: #59685d; font-size: 10px; text-align: right; }
 .cosserat-app .cosserat-credit a { color: #315b42; text-decoration: none; }
 .cosserat-app .cosserat-credit a:hover { text-decoration: underline; }
