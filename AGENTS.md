@@ -11,18 +11,18 @@ Do not write, rewrite, proofread, correct, paraphrase, summarize, or otherwise a
 - `docs/` contains DOCX drafts and generated Markdown/image assets. Use the draft the user identifies, or the newest DOCX when they ask for the latest draft. Keep older drafts unless asked to remove them.
 - `build_markdown.py` converts a DOCX into Markdown and extracts embedded images. By default it chooses the newest DOCX in `docs/`, writes `docs/popularization-draft.md`, and puts image files in `docs/popularization-draft-assets/`.
 - `index.html` is the canonical, hand-maintained blog page. It contains the article layout, embedded images, theme, and the interactive demo. It is not a generated build artifact.
-- `cosserat-rod-demo.js` implements the sausage-link simulation loaded by `index.html`.
+- `sausage-link-demo.js` implements the sausage-link simulation loaded by `index.html`.
 - `cosserat-rod-demo/` contains the Stable Cosserat solver source and its Vite build; generated browser-ready JS and CSS live in `cosserat-rod-demo/static/`.
 
 ## GitHub Pages
 
-This project is deployed as a static GitHub Pages site. Keep the page client-side; do not introduce server-side requirements. The publishing source or workflow artifact must include the root `index.html`, `cosserat-rod-demo.js`, and every local asset they reference, including the generated Cosserat files in `cosserat-rod-demo/static/`. Use relative URLs so the site works under a repository subpath, and keep external CDN imports pinned and documented. Choose a publishing source that does not expose draft DOCX files under `docs/` if they should remain private.
+This project is deployed as a static GitHub Pages site. Keep the page client-side; do not introduce server-side requirements. The publishing source or workflow artifact must include the root `index.html`, `sausage-link-demo.js`, and every local asset they reference, including the generated Cosserat files in `cosserat-rod-demo/static/`. Use relative URLs so the site works under a repository subpath, and keep external CDN imports pinned and documented. Choose a publishing source that does not expose draft DOCX files under `docs/` if they should remain private.
 
 ## Updating the article
 
 Run `python build_markdown.py` to refresh the Markdown from the newest DOCX. To choose a specific draft, run `python build_markdown.py "docs/Draft Name.docx"`.
 
-When the DOCX changes, update the Markdown as requested, then make only targeted changes to the corresponding article sections in `index.html`. Do not regenerate or replace the whole HTML page from the DOCX: that would discard the hand-maintained layout or interactive work. Preserve embedded images and the script reference to `cosserat-rod-demo.js`.
+When the DOCX changes, update the Markdown as requested, then make only targeted changes to the corresponding article sections in `index.html`. Do not regenerate or replace the whole HTML page from the DOCX: that would discard the hand-maintained layout or interactive work. Preserve embedded images and the script reference to `sausage-link-demo.js`.
 
 The DOCX uses the literal marker `{{interactive Cosserat rod demo}}` to identify where the simulation belongs. In the HTML, replace that marker with the demo markup rather than displaying the marker itself.
 
