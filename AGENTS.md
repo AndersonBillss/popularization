@@ -13,6 +13,10 @@ Do not write, rewrite, proofread, correct, paraphrase, summarize, or otherwise a
 - `index.html` is the canonical, hand-maintained blog page. It contains the article layout, embedded images, theme, and the interactive demo. It is not a generated build artifact.
 - `cosserat-rod-demo.js` implements the interactive rod simulation loaded by `index.html`.
 
+## GitHub Pages
+
+This project is deployed as a static GitHub Pages site. Keep the page client-side; do not introduce server-side requirements. The publishing source or workflow artifact must include the root `index.html`, `cosserat-rod-demo.js`, and every local asset they reference. Use relative URLs so the site works under a repository subpath, and keep external CDN imports pinned and documented. Choose a publishing source that does not expose draft DOCX files under `docs/` if they should remain private.
+
 ## Updating the article
 
 Run `python build_markdown.py` to refresh the Markdown from the newest DOCX. To choose a specific draft, run `python build_markdown.py "docs/Draft Name.docx"`.
