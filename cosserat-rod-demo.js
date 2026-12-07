@@ -4,6 +4,7 @@ import initJolt from 'https://unpkg.com/jolt-physics@1.1.1/dist/jolt-physics.was
 const CONFIG = Object.freeze({ gravity: 9.8, jointDamping: 0.18, segments: 18, tipMaxPull: 7.0, linkFollowSpeed: 12 });
 const $ = id => document.getElementById(id);
 const host = $('rod-view');
+const grabRadius = 0.30;
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setClearColor(0xe9efe7);
@@ -102,7 +103,7 @@ function buildRod() {
     const body = addBody(new Jolt.CapsuleShape(halfCylinder, radius, null), [0, y, 0], Jolt.EMotionType_Dynamic, L_MOVING);
     body.SetFriction(0.72); body.SetRestitution(0.05);
     const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(radius, 2 * halfCylinder, 8, 14), rodMaterial);
-    mesh.position.set(0, y, 0); scene.add(mesh); rod.push({ body, mesh });
+    mesh.position.set(0, y, 0); scene.add(mesh); rod.push({ body, mesh, halfCylinder });
     const previous = i === 0 ? fixed : rod[i - 1].body;
     const config = new Jolt.PointConstraintSettings();
     config.mSpace = Jolt.EConstraintSpace_LocalToBody;
@@ -167,12 +168,29 @@ function updatePointer(event) {
   pointerNdc.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
   pointerRay.setFromCamera(pointerNdc, camera);
 }
+function pickRodLink() {
+  let selected = null;
+  let nearestDistanceSq = grabRadius * grabRadius;
+  const pointOnRay = new THREE.Vector3();
+  for (const item of rod) {
+    const axis = new THREE.Vector3(0, 1, 0).applyQuaternion(item.mesh.quaternion).normalize();
+    const start = item.mesh.position.clone().addScaledVector(axis, -item.halfCylinder);
+    const end = item.mesh.position.clone().addScaledVector(axis, item.halfCylinder);
+    const pointOnSegment = new THREE.Vector3();
+    const distanceSq = pointerRay.ray.distanceSqToSegment(start, end, pointOnRay, pointOnSegment);
+    if (distanceSq < nearestDistanceSq) {
+      nearestDistanceSq = distanceSq;
+      selected = { mesh: item.mesh, point: pointOnSegment.clone() };
+    }
+  }
+  return selected;
+}
 renderer.domElement.addEventListener('pointerdown', event => {
   if (event.button !== 0) return;
   updatePointer(event);
-  const hit = pointerRay.intersectObjects(rod.map(item => item.mesh), false)[0];
+  const hit = pickRodLink();
   if (!hit) return;
-  dragIndex = rod.findIndex(item => item.mesh === hit.object);
+  dragIndex = rod.findIndex(item => item.mesh === hit.mesh);
   dragBody = dragIndex >= 0 ? rod[dragIndex].body : null;
   if (!dragBody) return;
   bodyInterface.GetPositionAndRotation(dragBody.GetID(), dragPosition, dragRotation);
@@ -187,7 +205,7 @@ renderer.domElement.addEventListener('pointerdown', event => {
 renderer.domElement.addEventListener('pointermove', event => {
   updatePointer(event);
   if (!dragBody) {
-    renderer.domElement.style.cursor = pointerRay.intersectObjects(rod.map(item => item.mesh), false).length ? 'grab' : '';
+    renderer.domElement.style.cursor = pickRodLink() ? 'grab' : '';
     return;
   }
   const point = pointerRay.ray.intersectPlane(dragPlane, new THREE.Vector3());
