@@ -298,7 +298,7 @@ export default function CosseratDemo() {
   const segments = 20
   const gravity = 50.0
   const kss = 4.5e5
-  const kbt = 1.6e-4
+  const kbt = 8.75e4
   const iterations = 6
   const damping = 0.998
   const maxPull = 7.0
@@ -357,27 +357,26 @@ export default function CosseratDemo() {
 
   return (
     <div className="cosserat-app">
-      <aside className="side-panel">
-        <div className="brand"><i className="brand-mark" /> COSSERAT ROD SIMULATION</div>
-        <h1 className="title">Cosserat<br />rod</h1>
-        <div className="solver-status"><i className="status-dot" />{fault ? 'Solver stopped' : paused ? 'Simulation paused' : dragging ? 'Link selected' : 'Simulation running'}</div>
-        <div className="actions">
-          <button className="primary" onClick={() => { setPaused(v => !v); setFault('') }}>{paused ? 'Resume' : 'Pause'}</button>
-          <button onClick={() => { setPaused(false); setFault(''); setResetKey(v => v + 1) }}>Reset rod</button>
+      <div className="rod-demo-head">
+        <div className="rod-title">Cosserat rod</div>
+      </div>
+      <div className="rod-controls">
+        <span className="rod-state"><i /><span>{fault ? 'Solver stopped' : paused ? 'Simulation paused' : dragging ? 'Link selected' : 'Simulation running'}</span></span>
+        <span className="rod-drag-hint">Drag a link to bend the rod.</span>
+        <div>
+          <button className="rod-button primary" onClick={() => { setPaused(v => !v); setFault('') }}>{paused ? 'Resume' : 'Pause'}</button>
+          <button className="rod-button" onClick={() => { setPaused(false); setFault(''); setResetKey(v => v + 1) }}>Reset rod</button>
         </div>
-        <div className="help"><b>Drag a link</b> to bend the rod.</div>
-        <div className="side-spacer" />
-        <div className="credit">Stable Cosserat Rods ? Hsu, Wang, Wu &amp; Yuksel<br /><a href="https://github.com/jerry060599/YarnBall" target="_blank" rel="noreferrer">Original implementation</a> ? <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></div>
-      </aside>
-      <main className="viewport">
+      </div>
+      <div className="rod-stage cosserat-stage">
         <div className="canvas-wrap">
           <Canvas dpr={[1, 1.75]} camera={{ position: [7.68, 6.8, 14.4], zoom: 2.5, fov: 38, near: 0.1, far: 100 }} onCreated={({ camera }) => camera.lookAt(0, 2, 0)}>
             <Stage rod={rod} dragRef={dragRef} orbitRef={orbitRef} maxPull={maxPull} onDragChange={setDragging} simulation={simulation} />
           </Canvas>
         </div>
-        <div className="scene-head"><div className="scene-name">Cosserat beam ? 3D</div></div>
-        <div className="legend"><span><i className="swatch" /> Cosserat centerline</span><span><i className="swatch fixed" /> fixed root</span></div>
-      </main>
+        <div className="rod-legend"><span><i /> Cosserat centerline</span><span><i className="fixed" /> fixed root</span></div>
+      </div>
+      <div className="cosserat-credit">Stable Cosserat Rods ? Hsu, Wang, Wu &amp; Yuksel ? <a href="https://github.com/jerry060599/YarnBall" target="_blank" rel="noreferrer">Original implementation</a> ? <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></div>
     </div>
   )
 }
