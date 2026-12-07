@@ -45,7 +45,11 @@ section:last-of-type{padding-top:26px;border-top:1px solid var(--line)}
 .rod-legend span{display:flex;align-items:center;gap:6px}.rod-legend i{width:14px;height:3px;border-radius:3px;background:#567b52}.rod-legend i.fixed{background:#b6c68f}
 @media(max-width:700px){.rod-demo{padding:13px}.rod-demo-head{display:block}.rod-controls{flex-wrap:wrap}.rod-stage{height:390px}.rod-legend{gap:10px}}
 
+
+.cosserat-embed{margin:18px 0 34px;padding:10px;background:#f2f5ef;border:1px solid #d9e3d5;border-radius:14px;box-shadow:0 10px 28px #263c2810}
+@media(max-width:700px){.cosserat-embed{padding:8px}}
 </style>
+<link rel="stylesheet" href="./cosserat-rod-demo/static/cosserat-rod-app.css">
 </head>
 <body>
 <div class="site-mark" aria-hidden="true"></div>
@@ -83,6 +87,7 @@ section:last-of-type{padding-top:26px;border-top:1px solid var(--line)}
     <div class="rod-legend"><span><i></i> articulated rod</span><span><i class="fixed"></i> fixed end</span></div>
   </div>
 </div>
+<div class="cosserat-embed" aria-label="Cosserat rod simulation"><div id="cosserat-root"></div></div>
 </section>
 <section>
 <h2>How Does DeformX Actually Work?</h2>
@@ -107,5 +112,6 @@ section:last-of-type{padding-top:26px;border-top:1px solid var(--line)}
 </article>
 </main>
 <script type="module" src="./cosserat-rod-demo.js"></script>
+<script type="module" src="./cosserat-rod-demo/static/cosserat-rod-app.js"></script>
 </body>
 </html>

@@ -11,11 +11,12 @@ Do not write, rewrite, proofread, correct, paraphrase, summarize, or otherwise a
 - `docs/` contains DOCX drafts and generated Markdown/image assets. Use the draft the user identifies, or the newest DOCX when they ask for the latest draft. Keep older drafts unless asked to remove them.
 - `build_markdown.py` converts a DOCX into Markdown and extracts embedded images. By default it chooses the newest DOCX in `docs/`, writes `docs/popularization-draft.md`, and puts image files in `docs/popularization-draft-assets/`.
 - `index.html` is the canonical, hand-maintained blog page. It contains the article layout, embedded images, theme, and the interactive demo. It is not a generated build artifact.
-- `cosserat-rod-demo.js` implements the interactive rod simulation loaded by `index.html`.
+- `cosserat-rod-demo.js` implements the sausage-link simulation loaded by `index.html`.
+- `cosserat-rod-demo/` contains the Stable Cosserat solver source and its Vite build; generated browser-ready JS and CSS live in `cosserat-rod-demo/static/`.
 
 ## GitHub Pages
 
-This project is deployed as a static GitHub Pages site. Keep the page client-side; do not introduce server-side requirements. The publishing source or workflow artifact must include the root `index.html`, `cosserat-rod-demo.js`, and every local asset they reference. Use relative URLs so the site works under a repository subpath, and keep external CDN imports pinned and documented. Choose a publishing source that does not expose draft DOCX files under `docs/` if they should remain private.
+This project is deployed as a static GitHub Pages site. Keep the page client-side; do not introduce server-side requirements. The publishing source or workflow artifact must include the root `index.html`, `cosserat-rod-demo.js`, and every local asset they reference, including the generated Cosserat files in `cosserat-rod-demo/static/`. Use relative URLs so the site works under a repository subpath, and keep external CDN imports pinned and documented. Choose a publishing source that does not expose draft DOCX files under `docs/` if they should remain private.
 
 ## Updating the article
 
@@ -29,4 +30,4 @@ The DOCX uses the literal marker `{{interactive Cosserat rod demo}}` to identify
 
 The demo uses Three.js and Jolt Physics from CDNs, so it needs network access and should be served over HTTP for its JavaScript module to load. Keep its visual styling consistent with the green palette in `index.html`.
 
-Current simulation settings are gravity `9.8 m/s^2`, joint damping `0.18`, `18` segments, tip max pull `7.0 m`, and link follow speed `12 m/s`. The current camera uses zoom `2.50` and height `6.8`; its initial viewing orientation is set before applying the height offset. The demo uses a fixed grab radius of `0.30 m` and selects the closest link within that radius. It supports dragging a rod link, Pause/Resume, and Reset rod. Keep the camera fixed and these settings hardcoded unless the user asks for temporary controls or different values.
+The sausage-link simulation uses gravity `9.8 m/s^2`, joint damping `0.18`, `18` segments, tip max pull `7.0 m`, and link follow speed `12 m/s`. The Cosserat simulation source is in `cosserat-rod-demo/src/`; rebuild its static files with `npm ci` and `npm run build` from that folder after source changes. Its fixed settings are gravity `50.0 m/s^2`, axial stiffness `4.5e5`, bend/twist stiffness `1.6e-4`, `20` segments, tip weight off, `6` solver iterations, velocity damping `0.998`, tip max pull `7.0 m`, and link follow speed `12 m/s`. The current camera uses zoom `2.50` and height `6.8`; its initial viewing orientation is set before applying the height offset. Both demos use a fixed grab radius of `0.30 m` and select the closest link within that radius. It supports dragging a rod link, Pause/Resume, and Reset rod. Keep the camera fixed and these settings hardcoded unless the user asks for temporary controls or different values.
