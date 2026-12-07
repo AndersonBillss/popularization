@@ -349,7 +349,7 @@ export default function CosseratDemo() {
     <div className="cosserat-app">
       <div className="rod-demo-head">
         <div className="rod-title">Cosserat rod</div>
-              <div className="cosserat-credit">Stable Cosserat Rods ? Hsu, Wang, Wu &amp; Yuksel ? <a href="https://github.com/jerry060599/YarnBall" target="_blank" rel="noreferrer">Original implementation</a> ? <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></div>
+
       </div>
       <div className="rod-controls">
         <span className="rod-state"><i /><span>{fault ? 'Solver stopped' : paused ? 'Simulation paused' : 'Simulation running'}</span></span>
@@ -367,7 +367,7 @@ export default function CosseratDemo() {
         </div>
         <div className="rod-legend"><span><i /> Cosserat centerline</span><span><i className="fixed" /> fixed root</span></div>
       </div>
-
+      <div className="cosserat-credit">Hsu et al., &ldquo;Stable Cosserat Rods&rdquo; (SIGGRAPH 2025). Paper DOI: <a href="https://doi.org/10.1145/3721238.3730618" target="_blank" rel="noreferrer">10.1145/3721238.3730618</a>. Original source code: <a href="https://github.com/jerry060599/YarnBall" target="_blank" rel="noreferrer">https://github.com/jerry060599/YarnBall</a> (GPL-3.0).</div>
     </div>
   )
 }

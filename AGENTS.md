@@ -24,7 +24,7 @@ Run `python build_markdown.py` to refresh the Markdown from the newest DOCX. To 
 
 When the DOCX changes, update the Markdown as requested, then make only targeted changes to the corresponding article sections in `index.html`. Do not regenerate or replace the whole HTML page from the DOCX: that would discard the hand-maintained layout or interactive work. Preserve embedded images and the script reference to `sausage-link-demo.js`.
 
-The DOCX uses the literal marker `{{interactive Cosserat rod demo}}` to identify where the simulation belongs. In the HTML, replace that marker with the demo markup rather than displaying the marker itself.
+The DOCX uses two literal markers: `{{interactive Cosserat rod demo}}` refers to the Cosserat rod demo, and `{{interactive sausage-link demo}}` refers to the sausage-link demo. In the HTML, replace each marker with the corresponding demo markup rather than displaying the marker itself.
 
 ## Interactive demo
 

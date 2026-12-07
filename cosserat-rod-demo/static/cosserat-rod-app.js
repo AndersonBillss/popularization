@@ -33950,15 +33950,7 @@ function Az() {
     }
   };
   return /* @__PURE__ */ lt.jsxs("div", { className: "cosserat-app", children: [
-    /* @__PURE__ */ lt.jsxs("div", { className: "rod-demo-head", children: [
-      /* @__PURE__ */ lt.jsx("div", { className: "rod-title", children: "Cosserat rod" }),
-      /* @__PURE__ */ lt.jsxs("div", { className: "cosserat-credit", children: [
-        "Stable Cosserat Rods ? Hsu, Wang, Wu & Yuksel ? ",
-        /* @__PURE__ */ lt.jsx("a", { href: "https://github.com/jerry060599/YarnBall", target: "_blank", rel: "noreferrer", children: "Original implementation" }),
-        " ? ",
-        /* @__PURE__ */ lt.jsx("a", { href: "https://creativecommons.org/licenses/by/4.0/", target: "_blank", rel: "noreferrer", children: "CC BY 4.0" })
-      ] })
-    ] }),
+    /* @__PURE__ */ lt.jsx("div", { className: "rod-demo-head", children: /* @__PURE__ */ lt.jsx("div", { className: "rod-title", children: "Cosserat rod" }) }),
     /* @__PURE__ */ lt.jsxs("div", { className: "rod-controls", children: [
       /* @__PURE__ */ lt.jsxs("span", { className: "rod-state", children: [
         /* @__PURE__ */ lt.jsx("i", {}),
@@ -33986,6 +33978,13 @@ function Az() {
           " fixed root"
         ] })
       ] })
+    ] }),
+    /* @__PURE__ */ lt.jsxs("div", { className: "cosserat-credit", children: [
+      "Hsu et al., “Stable Cosserat Rods” (SIGGRAPH 2025). Paper DOI: ",
+      /* @__PURE__ */ lt.jsx("a", { href: "https://doi.org/10.1145/3721238.3730618", target: "_blank", rel: "noreferrer", children: "10.1145/3721238.3730618" }),
+      ". Original source code: ",
+      /* @__PURE__ */ lt.jsx("a", { href: "https://github.com/jerry060599/YarnBall", target: "_blank", rel: "noreferrer", children: "https://github.com/jerry060599/YarnBall" }),
+      " (GPL-3.0)."
     ] })
   ] });
 }
