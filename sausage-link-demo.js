@@ -1,7 +1,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import initJolt from 'https://unpkg.com/jolt-physics@1.1.1/dist/jolt-physics.wasm-compat.js';
 
-const CONFIG = Object.freeze({ gravity: 9.8, jointDamping: 0.18, segments: 18, tipMaxPull: 7.0, linkFollowSpeed: 12 });
+const CONFIG = Object.freeze({ gravity: 50.0, linearDamping: 0.70, angularDamping: 0.70, segments: 18, tipMaxPull: 7.0, linkFollowSpeed: 12 });
 const $ = id => document.getElementById(id);
 const host = $('rod-view');
 const grabRadius = 0.30;
@@ -29,6 +29,12 @@ const anchor = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.17, 0.46), new THREE
 anchor.position.set(0, 4.02, 0); scene.add(anchor);
 
 let Jolt, jolt, system, bodyInterface, dragPosition, dragRotation;
+function applyGravity() {
+  if (!system || !Jolt) return;
+  const vector = new Jolt.Vec3(0, -CONFIG.gravity, 0);
+  system.SetGravity(vector);
+  Jolt.destroy(vector);
+}
 let rod = [], joints = [], staticBodies = [], rodMaterial = null;
 let running = true, accumulator = 0;
 let dragBody = null, dragIndex = -1;
@@ -48,8 +54,8 @@ function setupLayers(settings) {
 function setJointDamping() {
   for (const item of rod) {
     const properties = item.body.GetMotionProperties();
-    properties.SetLinearDamping(CONFIG.jointDamping);
-    properties.SetAngularDamping(CONFIG.jointDamping);
+    properties.SetLinearDamping(CONFIG.linearDamping);
+    properties.SetAngularDamping(CONFIG.angularDamping);
   }
 }
 function addBody(shape, position, motion, layer) {
@@ -231,6 +237,7 @@ try {
   settings.mGravity = new Jolt.Vec3(0, -CONFIG.gravity, 0); setupLayers(settings);
   jolt = new Jolt.JoltInterface(settings); Jolt.destroy(settings);
   system = jolt.GetPhysicsSystem(); bodyInterface = system.GetBodyInterface();
+  applyGravity();
   const solverSettings = system.GetPhysicsSettings(); solverSettings.mNumPositionSteps = 10; solverSettings.mNumVelocitySteps = 8;
   system.SetPhysicsSettings(solverSettings);
   buildRod(); $('rod-loading').style.display = 'none'; update();
