@@ -10,22 +10,22 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setClearColor(0xe9efe7);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1;
 host.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xe9efe7);
-scene.fog = new THREE.Fog(0xe9efe7, 18, 42);
+scene.fog = new THREE.Fog(0xe9efe7, 10, 30);
 const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
 camera.position.set(6.4, 6.2, 13.5);
 camera.lookAt(0, 1.25, 0);
 camera.position.y = 6.8;
 camera.zoom = 2.50;
 camera.updateProjectionMatrix();
-scene.add(new THREE.HemisphereLight(0xf3f7ed, 0x899985, 1.6));
-const key = new THREE.DirectionalLight(0xffffff, 2.3); key.position.set(-3, 8, 5); scene.add(key);
-const rim = new THREE.DirectionalLight(0xb6c68f, 1.6); rim.position.set(4, 3, -6); scene.add(rim);
-const anchor = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.17, 0.46), new THREE.MeshStandardMaterial({ color: 0xb6c68f, roughness: 0.48 }));
+scene.add(new THREE.HemisphereLight(0xf4f7ef, 0x8b9d88, 1.5));
+const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-3, 7, 5); scene.add(key);
+const rim = new THREE.DirectionalLight(0x6b986f, 1.3); rim.position.set(4, 3, -6); scene.add(rim);
+const anchor = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.17, 0.46), new THREE.MeshStandardMaterial({ color: 0xb6c68f, roughness: 0.4 }));
 anchor.position.set(0, 4.02, 0); scene.add(anchor);
 
 let Jolt, jolt, system, bodyInterface, dragPosition, dragRotation;
@@ -98,7 +98,7 @@ function buildRod() {
   const halfCylinder = (spacing - 2 * radius) * 0.5;
   const fixed = addBody(new Jolt.SphereShape(0.09, null), [0, 4, 0], Jolt.EMotionType_Static, L_STATIC);
   staticBodies.push(fixed);
-  rodMaterial = new THREE.MeshStandardMaterial({ color: 0x567b52, metalness: 0.04, roughness: 0.38 });
+  rodMaterial = new THREE.MeshStandardMaterial({ color: 0x3e613b, metalness: 0.04, roughness: 0.38 });
   for (let i = 0; i < n; i++) {
     const y = 4 - spacing * (i + 0.5);
     const body = addBody(new Jolt.CapsuleShape(halfCylinder, radius, null), [0, y, 0], Jolt.EMotionType_Dynamic, L_MOVING);
