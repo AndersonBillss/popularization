@@ -39,7 +39,7 @@ section:last-of-type{padding-top:26px;border-top:1px solid var(--line)}
 .rod-button.primary:hover{background:#3e6b50}
 .rod-stage{height:clamp(340px,48vw,520px);min-height:320px;position:relative;overflow:hidden;border:1px solid #d9e3d5;border-radius:10px;background:#e9efe7;touch-action:none}
 #rod-view{position:absolute;inset:0}#rod-view canvas{display:block;width:100%;height:100%;touch-action:none}
-#rod-loading{position:absolute;inset:0;display:grid;place-items:center;background:#e9efe7;color:#315b42;font:13px Arial,Helvetica,sans-serif;z-index:3}
+.demo-loading{position:absolute;inset:0;display:grid;place-items:center;background:#e9efe7;color:#315b42;font:13px Arial,Helvetica,sans-serif;z-index:3}
 #rod-error{display:none;position:absolute;left:16px;right:16px;top:16px;padding:10px 12px;border:1px solid #d99d8b;border-radius:7px;background:#fff5f1;color:#85452f;font:12px/1.5 Arial,Helvetica,sans-serif;z-index:4}
 .rod-legend{position:absolute;bottom:14px;left:16px;display:flex;gap:16px;color:#59685d;font:10px Arial,Helvetica,sans-serif;pointer-events:none}
 .rod-legend span{display:flex;align-items:center;gap:6px}.rod-legend i{width:14px;height:3px;border-radius:3px;background:#567b52}.rod-legend i.fixed{background:#b6c68f}
@@ -83,7 +83,7 @@ section:last-of-type{padding-top:26px;border-top:1px solid var(--line)}
   </div>
   <div class="rod-controls"><span class="rod-state"><i></i><span id="rod-state">Simulation running</span></span><span class="rod-drag-hint">Try dragging a link on this rope to see how it reacts.</span><div><button class="rod-button primary" id="rod-pause" type="button">Pause</button><button class="rod-button" id="rod-reset" type="button">Reset rod</button></div></div>
   <div class="rod-stage" id="rod-stage">
-    <div id="rod-view"></div><div id="rod-loading">Loading physics?</div><div id="rod-error" role="alert"></div>
+    <div id="rod-view"></div><div id="rod-loading" class="demo-loading">Loading demo</div><div id="rod-error" role="alert"></div>
     
     <div class="rod-legend"><span><i></i> articulated rod</span><span><i class="fixed"></i> fixed end</span></div>
   </div>

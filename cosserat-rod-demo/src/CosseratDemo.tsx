@@ -297,6 +297,7 @@ export default function CosseratDemo() {
   const windStrength = 3
   const tipWeight = false
   const [resetKey, setResetKey] = useState(0)
+  const [loading, setLoading] = useState(true)
   const [paused, setPaused] = useState(false)
   const [dragging, setDragging] = useState(false)
   const [fault, setFault] = useState('')
@@ -360,8 +361,12 @@ export default function CosseratDemo() {
         </div>
       </div>
       <div className="rod-stage cosserat-stage">
+        {loading && <div className="demo-loading">Loading demo</div>}
         <div className="canvas-wrap">
-          <Canvas dpr={[1, 1.75]} camera={{ position: [7.68, 6.8, 14.4], zoom: 2.5, fov: 38, near: 0.1, far: 100 }} onCreated={({ camera }) => camera.lookAt(0, 2, 0)}>
+          <Canvas dpr={[1, 1.75]} camera={{ position: [7.68, 6.8, 14.4], zoom: 2.5, fov: 38, near: 0.1, far: 100 }} onCreated={({ camera }) => {
+            camera.lookAt(0, 2, 0)
+            requestAnimationFrame(() => setLoading(false))
+          }}>
             <Stage rod={rod} dragRef={dragRef} orbitRef={orbitRef} maxPull={maxPull} onDragChange={setDragging} simulation={simulation} />
           </Canvas>
         </div>
