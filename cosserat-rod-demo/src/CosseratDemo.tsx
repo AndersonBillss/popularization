@@ -278,10 +278,6 @@ function Stage({ rod, simulation, dragRef, orbitRef, maxPull, onDragChange }: {
         <boxGeometry args={[0.46, 0.17, 0.46]} />
         <meshStandardMaterial color="#b6c68f" roughness={0.4} />
       </mesh>
-      <mesh position={[0, 3.84, 0]}>
-        <cylinderGeometry args={[0.025, 0.025, 0.22, 12]} />
-        <meshStandardMaterial color="#b6c68f" roughness={0.45} />
-      </mesh>
       <RodInstances rod={rod} dragRef={dragRef} orbitRef={orbitRef} maxPull={maxPull} onDragChange={onDragChange} />
       <Simulation {...simulation} rod={rod} dragRef={dragRef} />
     </>

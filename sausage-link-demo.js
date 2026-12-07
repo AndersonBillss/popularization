@@ -27,8 +27,6 @@ const key = new THREE.DirectionalLight(0xffffff, 2.3); key.position.set(-3, 8, 5
 const rim = new THREE.DirectionalLight(0xb6c68f, 1.6); rim.position.set(4, 3, -6); scene.add(rim);
 const anchor = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.17, 0.46), new THREE.MeshStandardMaterial({ color: 0xb6c68f, roughness: 0.48 }));
 anchor.position.set(0, 4.02, 0); scene.add(anchor);
-const anchorStem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.22, 12), new THREE.MeshStandardMaterial({ color: 0x3e6b50 }));
-anchorStem.position.set(0, 3.84, 0); scene.add(anchorStem);
 
 let Jolt, jolt, system, bodyInterface, dragPosition, dragRotation;
 let rod = [], joints = [], staticBodies = [], rodMaterial = null;
