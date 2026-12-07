@@ -1,0 +1,28 @@
+# Project Guidance
+
+## AI role and article text
+
+This repository supports a writing-class popularization assignment. The student is the sole author of the article prose. AI may help with document parsing, HTML and CSS layout, accessibility of interface elements, and code for user-requested interactives.
+
+Do not write, rewrite, proofread, correct, paraphrase, summarize, or otherwise alter text from the DOCX in the Markdown or HTML article. When moving text between formats, preserve the author's wording, order, punctuation, and headings. Preserve unusual characters or apparent errors from the source rather than silently repairing them. Do not add article captions, descriptions, transitions, or other prose. For interface copy, use wording already supplied by the author when suitable; keep new interface labels brief and add them only when requested.
+
+## Project files
+
+- `docs/` contains DOCX drafts and generated Markdown/image assets. Use the draft the user identifies, or the newest DOCX when they ask for the latest draft. Keep older drafts unless asked to remove them.
+- `build_markdown.py` converts a DOCX into Markdown and extracts embedded images. By default it chooses the newest DOCX in `docs/`, writes `docs/popularization-draft.md`, and puts image files in `docs/popularization-draft-assets/`.
+- `index.html` is the canonical, hand-maintained blog page. It contains the article layout, embedded images, theme, and the interactive demo. It is not a generated build artifact.
+- `cosserat-rod-demo.js` implements the interactive rod simulation loaded by `index.html`.
+
+## Updating the article
+
+Run `python build_markdown.py` to refresh the Markdown from the newest DOCX. To choose a specific draft, run `python build_markdown.py "docs/Draft Name.docx"`.
+
+When the DOCX changes, update the Markdown as requested, then make only targeted changes to the corresponding article sections in `index.html`. Do not regenerate or replace the whole HTML page from the DOCX: that would discard the hand-maintained layout or interactive work. Preserve embedded images and the script reference to `cosserat-rod-demo.js`.
+
+The DOCX uses the literal marker `{{interactive Cosserat rod demo}}` to identify where the simulation belongs. In the HTML, replace that marker with the demo markup rather than displaying the marker itself.
+
+## Interactive demo
+
+The demo uses Three.js and Jolt Physics from CDNs, so it needs network access and should be served over HTTP for its JavaScript module to load. Keep its visual styling consistent with the green palette in `index.html`.
+
+Current simulation settings are gravity `9.8 m/s^2`, joint damping `0.18`, `18` segments, tip max pull `7.0 m`, and link follow speed `12 m/s`. The current camera uses zoom `2.50` and height `6.8`; its initial viewing orientation is set before applying the height offset. The demo supports dragging a rod link, Pause/Resume, and Reset rod. Keep the camera fixed and these settings hardcoded unless the user asks for temporary controls or different values.
