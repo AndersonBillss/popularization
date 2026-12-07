@@ -31,6 +31,7 @@ section:last-of-type{padding-top:26px;border-top:1px solid var(--line)}
 .rod-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
 .rod-state{display:inline-flex;align-items:center;gap:8px;color:#59685d;font-size:12px}
 .rod-state i{width:8px;height:8px;border-radius:50%;background:#567b52;box-shadow:0 0 0 3px #567b521c}
+.rod-drag-hint{color:#59685d;font-size:11px;margin:0 auto 0 8px}
 .rod-controls>div{display:flex;gap:8px}
 .rod-button{padding:8px 12px;border:1px solid #c6d4c2;border-radius:7px;background:#fffef9;color:#315b42;font:600 12px Arial,Helvetica,sans-serif;cursor:pointer}
 .rod-button:hover{border-color:#567b52;color:#1e3528}
@@ -74,7 +75,7 @@ section:last-of-type{padding-top:26px;border-top:1px solid var(--line)}
     <div class="rod-title">Cosserat rod</div>
     
   </div>
-  <div class="rod-controls"><span class="rod-state"><i></i><span id="rod-state">Simulation running</span></span><div><button class="rod-button primary" id="rod-pause" type="button">Pause</button><button class="rod-button" id="rod-reset" type="button">Reset rod</button></div></div>
+  <div class="rod-controls"><span class="rod-state"><i></i><span id="rod-state">Simulation running</span></span><span class="rod-drag-hint">Try dragging a link on this rope to see how it reacts.</span><div><button class="rod-button primary" id="rod-pause" type="button">Pause</button><button class="rod-button" id="rod-reset" type="button">Reset rod</button></div></div>
   <div class="rod-stage" id="rod-stage">
     <div id="rod-view"></div><div id="rod-loading">Loading physics?</div><div id="rod-error" role="alert"></div>
     
