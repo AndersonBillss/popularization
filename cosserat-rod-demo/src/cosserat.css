@@ -1,6 +1,5 @@
 .cosserat-app, .cosserat-app * { box-sizing: border-box; }
 .cosserat-app { color: #1f2d24; font: 14px/1.45 Arial, Helvetica, sans-serif; }
-.cosserat-app button { font: inherit; }
 .cosserat-app .cosserat-stage { background: #e9efe7; }
 .cosserat-app .canvas-wrap { position: absolute; inset: 0; }
 .cosserat-app .canvas-wrap canvas { display: block; width: 100%; height: 100%; touch-action: none; }
