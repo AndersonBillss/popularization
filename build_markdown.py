@@ -46,58 +46,122 @@ def is_heading(block: dict, first_text: bool) -> bool:
     return len(text) <= 80 and not re.search(r"[.!;:]$", text)
 
 
+def paragraph_block(
+    z: zipfile.ZipFile,
+    paragraph: ET.Element,
+    rels: dict[str, str],
+    asset_dir: Path,
+    output_dir: Path,
+    image_number: list[int],
+) -> dict:
+    pieces = []
+    text_parts = []
+    image_count = 0
+
+    def add_image(node: ET.Element) -> None:
+        nonlocal image_count
+        rid = node.attrib.get(f"{R}embed") or node.attrib.get(f"{R}link")
+        if not rid or rid not in rels:
+            return
+        archive_path = zip_image_path(rels[rid])
+        image_number[0] += 1
+        suffix = PurePosixPath(archive_path).suffix or ".bin"
+        filename = f"image-{image_number[0]}{suffix.lower()}"
+        asset_dir.mkdir(parents=True, exist_ok=True)
+        pieces.append("")
+        (asset_dir / filename).write_bytes(z.read(archive_path))
+        relative_asset_dir = posixpath.relpath(asset_dir.as_posix(), output_dir.as_posix())
+        image_link = posixpath.join(relative_asset_dir, filename)
+        image_count += 1
+        pieces[-1] = f"![Included image {image_number[0]}](<{image_link}>)"
+
+    def visit(node: ET.Element) -> None:
+        for child in list(node):
+            if child.tag == f"{W}hyperlink":
+                value = "".join(item.text or "" for item in child.iter(f"{W}t"))
+                rid = child.attrib.get(f"{R}id")
+                target = rels.get(rid, "") if rid else ""
+                if value:
+                    text_parts.append(value)
+                    if target:
+                        pieces.append(f"[{markdown_escape(value)}](<{target}>)")
+                    else:
+                        pieces.append(markdown_escape(value))
+                continue
+            if child.tag == f"{W}t":
+                value = child.text or ""
+                pieces.append(markdown_escape(value))
+                text_parts.append(value)
+            elif child.tag == f"{W}tab":
+                pieces.append("    ")
+            elif child.tag == f"{W}br":
+                pieces.append("  \n")
+            elif child.tag == f"{A}blip":
+                add_image(child)
+            else:
+                visit(child)
+
+    visit(paragraph)
+    text = "".join(text_parts).strip()
+    content = "".join(pieces).strip()
+    ppr = paragraph.find(f"{W}pPr")
+    style = ""
+    if ppr is not None:
+        style_node = ppr.find(f"{W}pStyle")
+        if style_node is not None:
+            style = style_node.attrib.get(f"{W}val", "")
+    return {"text": text, "content": content, "images": image_count, "style": style}
+
+
 def paragraph_blocks(z: zipfile.ZipFile, asset_dir: Path, output_dir: Path) -> list[dict]:
     doc = ET.fromstring(z.read("word/document.xml"))
     rel_root = ET.fromstring(z.read("word/_rels/document.xml.rels"))
     rels = {item.attrib["Id"]: item.attrib["Target"] for item in rel_root.findall(f"{REL_NS}Relationship")}
     body = doc.find(f"{W}body")
     blocks = []
-    image_number = 0
-    for p in body.findall(f"{W}p") if body is not None else []:
-        pieces = []
-        text_parts = []
-        image_count = 0
-        for node in p.iter():
-            if node.tag == f"{W}t":
-                value = node.text or ""
-                pieces.append(markdown_escape(value))
-                text_parts.append(value)
-            elif node.tag == f"{W}tab":
-                pieces.append("    ")
-            elif node.tag == f"{W}br":
-                pieces.append("  \n")
-            elif node.tag == f"{A}blip":
-                rid = node.attrib.get(f"{R}embed") or node.attrib.get(f"{R}link")
-                if not rid or rid not in rels:
-                    continue
-                archive_path = zip_image_path(rels[rid])
-                image_number += 1
-                suffix = PurePosixPath(archive_path).suffix or ".bin"
-                filename = f"image-{image_number}{suffix.lower()}"
-                asset_dir.mkdir(parents=True, exist_ok=True)
-                (asset_dir / filename).write_bytes(z.read(archive_path))
-                relative_asset_dir = posixpath.relpath(asset_dir.as_posix(), output_dir.as_posix())
-                image_link = posixpath.join(relative_asset_dir, filename)
-                image_count += 1
-                pieces.append(f"![Included image {image_number}](<{image_link}>)")
-        text = "".join(text_parts).strip()
-        content = "".join(pieces).strip()
-        if text or image_count:
-            ppr = p.find(f"{W}pPr")
-            style = ""
-            if ppr is not None:
-                style_node = ppr.find(f"{W}pStyle")
-                if style_node is not None:
-                    style = style_node.attrib.get(f"{W}val", "")
-            blocks.append({"text": text, "content": content, "images": image_count, "style": style})
-    return blocks
+    image_number = [0]
 
+    def add_table(table: ET.Element) -> None:
+        rows = []
+        for row in table.findall(f"{W}tr"):
+            cells = []
+            for cell in row.findall(f"{W}tc"):
+                cell_paragraphs = [
+                    paragraph_block(z, paragraph, rels, asset_dir, output_dir, image_number)["content"]
+                    for paragraph in cell.findall(f"{W}p")
+                ]
+                cells.append("<br>".join(content for content in cell_paragraphs if content))
+            rows.append(cells)
+        if rows:
+            blocks.append({"table": rows})
+
+    for node in list(body) if body is not None else []:
+        if node.tag == f"{W}p":
+            block = paragraph_block(z, node, rels, asset_dir, output_dir, image_number)
+            if block["text"] or block["images"]:
+                blocks.append(block)
+        elif node.tag == f"{W}tbl":
+            add_table(node)
+    return blocks
 
 def render_markdown(blocks: list[dict], fallback_title: str) -> str:
     lines = []
     title_done = False
     first_text = True
     for block in blocks:
+        if "table" in block:
+            rows = block["table"]
+            columns = max((len(row) for row in rows), default=0)
+            if not columns:
+                continue
+            normalized = [row + [""] * (columns - len(row)) for row in rows]
+            for row_index, row in enumerate(normalized):
+                cells = [cell.replace("|", r"\|") for cell in row]
+                lines.append("| " + " | ".join(cells) + " |")
+                if row_index == 0:
+                    lines.append("| " + " | ".join("---" for _ in range(columns)) + " |")
+            lines.append("")
+            continue
         if not title_done and block["text"]:
             lines.extend([f"# {markdown_escape(block['text'])}", ""])
             title_done = True
@@ -113,7 +177,6 @@ def render_markdown(blocks: list[dict], fallback_title: str) -> str:
     if not title_done:
         lines.extend([f"# {markdown_escape(fallback_title)}", ""])
     return "\n".join(lines).rstrip() + "\n"
-
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Extract a DOCX draft into Markdown and local image assets.")

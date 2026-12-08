@@ -9,7 +9,7 @@ Do not write, rewrite, proofread, correct, paraphrase, summarize, or otherwise a
 ## Project files
 
 - `docs/` contains DOCX drafts and generated Markdown/image assets. Use the draft the user identifies, or the newest DOCX when they ask for the latest draft. Keep older drafts unless asked to remove them.
-- `build_markdown.py` converts a DOCX into Markdown and extracts embedded images. By default it chooses the newest DOCX in `docs/`, writes `docs/popularization-draft.md`, and puts image files in `docs/popularization-draft-assets/`.
+- `build_markdown.py` converts a DOCX into Markdown, preserving hyperlinks and tables, and extracts embedded images. By default it chooses the newest DOCX in `docs/`, writes `docs/popularization-draft.md`, and puts image files in `docs/popularization-draft-assets/`.
 - `index.html` is the canonical, hand-maintained blog page. It contains the article layout, theme, and interactive demos; site images are stored in the root `assets/` directory. It is not a generated build artifact.
 - `sausage-link-demo.js` implements the sausage-link simulation loaded by `index.html`.
 - `cpu-gpu-demo.js` animates the CPU/GPU task comparison in `index.html`.
