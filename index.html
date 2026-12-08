@@ -54,6 +54,28 @@ section:last-of-type{padding-top:26px;border-top:1px solid var(--line)}
 @media(max-width:700px){.cosserat-embed{padding:13px}}
 
 
+
+.cpu-gpu-demo{margin:24px 0 30px;padding:clamp(15px,3vw,22px);background:#f2f5ef;border:1px solid #d9e3d5;border-radius:14px;color:#1f2d24;font:14px/1.45 Arial,Helvetica,sans-serif;box-shadow:0 10px 28px #263c2810}
+.cpu-gpu-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;color:#315b42}
+.cpu-gpu-banner strong{font-size:15px}.cpu-gpu-banner span,.cpu-gpu-panel-head span{color:#59685d;font-size:11px}
+.cpu-gpu-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cpu-gpu-panel{min-width:0;padding:13px;background:#fffef9;border:1px solid #d9e3d5;border-radius:9px}
+.cpu-gpu-panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cpu-gpu-panel-head h3{margin:0;color:#1e3528;font:700 16px/1.3 Arial,Helvetica,sans-serif}
+.cpu-gpu-tasks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:13px 0 9px}
+.cpu-gpu-task{aspect-ratio:1;border-radius:3px;background:#d9e3d5;transition:background-color .16s ease,transform .16s ease}
+.cpu-gpu-task[data-state="active"]{background:#b6c68f;transform:scale(.9)}
+.cpu-gpu-task[data-state="complete"]{background:#567b52}
+.cpu-gpu-progress{height:5px;overflow:hidden;border-radius:5px;background:#e3e9df}
+.cpu-gpu-progress span{display:block;width:0;height:100%;background:#567b52;transition:width .2s ease}
+.cpu-gpu-count{margin-top:5px;color:#59685d;font-size:11px;font-variant-numeric:tabular-nums}
+.cpu-gpu-legend{display:flex;flex-wrap:wrap;gap:14px;margin:13px 0;color:#59685d;font-size:10px}
+.cpu-gpu-legend span{display:inline-flex;align-items:center;gap:5px}.cpu-gpu-legend i{width:9px;height:9px;border-radius:2px;background:#d9e3d5}.cpu-gpu-legend i.active{background:#b6c68f}.cpu-gpu-legend i.complete{background:#567b52}
+.cpu-gpu-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cpu-gpu-controls>div{display:flex;gap:8px}.cpu-gpu-controls button:disabled{opacity:.5;cursor:default}
+.cpu-gpu-controls>span{color:#59685d;font-size:11px}
+.cpu-gpu-note{margin:10px 0 0;color:#59685d;font-size:10px}
+@media(max-width:560px){.cpu-gpu-panels{grid-template-columns:1fr}.cpu-gpu-banner{align-items:flex-start;flex-direction:column;gap:2px}}
 </style>
 <link rel="stylesheet" href="./cosserat-rod-demo/static/cosserat-rod-app.css">
 </head>
@@ -129,7 +151,26 @@ section:last-of-type{padding-top:26px;border-top:1px solid var(--line)}
 <p>Researchers also note that the Cosserat rod rope simulation currently runs on a central processing unit (CPU) as opposed to the graphics processing unit (GPU).</p>
 </section>
 <section>
-<h2>{{Demonstration of CPU vs GPU}}</h2>
+<div class="cpu-gpu-demo" id="cpu-gpu-demo" role="group" aria-label="CPU and GPU parallel task comparison">
+  <div class="cpu-gpu-banner"><strong>48 independent tasks</strong><span>Illustrative worker counts</span></div>
+  <div class="cpu-gpu-panels">
+    <div class="cpu-gpu-panel" role="group" aria-label="CPU comparison">
+      <div class="cpu-gpu-panel-head"><h3>CPU</h3><span>4 at a time</span></div>
+      <div class="cpu-gpu-tasks" id="cpu-task-grid" aria-hidden="true"></div>
+      <div class="cpu-gpu-progress" id="cpu-progress" role="progressbar" aria-label="CPU tasks completed" aria-valuemin="0" aria-valuemax="48" aria-valuenow="0"><span></span></div>
+      <div class="cpu-gpu-count" id="cpu-count">0 / 48 complete</div>
+    </div>
+    <div class="cpu-gpu-panel" role="group" aria-label="GPU comparison">
+      <div class="cpu-gpu-panel-head"><h3>GPU</h3><span>24 at a time</span></div>
+      <div class="cpu-gpu-tasks" id="gpu-task-grid" aria-hidden="true"></div>
+      <div class="cpu-gpu-progress" id="gpu-progress" role="progressbar" aria-label="GPU tasks completed" aria-valuemin="0" aria-valuemax="48" aria-valuenow="0"><span></span></div>
+      <div class="cpu-gpu-count" id="gpu-count">0 / 48 complete</div>
+    </div>
+  </div>
+  <div class="cpu-gpu-legend" role="group" aria-label="Task status legend"><span><i class="queued"></i>Queued</span><span><i class="active"></i>Processing</span><span><i class="complete"></i>Complete</span></div>
+  <div class="cpu-gpu-controls"><div><button class="rod-button primary" id="cpu-gpu-run" type="button">Run comparison</button><button class="rod-button" id="cpu-gpu-reset" type="button" disabled>Reset</button></div><span id="cpu-gpu-status" role="status" aria-live="polite">Ready to process 48 tasks.</span></div>
+  <p class="cpu-gpu-note">Illustrative counts; actual throughput varies by hardware and workload.</p>
+</div>
 <p>As you can see here, GPUs can run thousands of independent tasks at the same time. This makes them ideal for machine learning. Moving the Cosserat rod simulation to run on a GPU would not only speed up the simulation, but allow it to run on hardware used for machine learning. Moving the Cosserat rod simulation to the GPU is a natural next step for future research.</p>
 </section>
 <section>
@@ -140,5 +181,6 @@ section:last-of-type{padding-top:26px;border-top:1px solid var(--line)}
 </main>
 <script type="module" src="./sausage-link-demo.js?v=20261207-50-070-darker"></script>
 <script type="module" src="./cosserat-rod-demo/static/cosserat-rod-app.js"></script>
+<script type="module" src="./cpu-gpu-demo.js"></script>
 </body>
 </html>
