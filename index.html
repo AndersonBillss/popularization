@@ -104,12 +104,11 @@ section:last-of-type{padding-top:26px;border-top:1px solid var(--line)}
 <section>
 <h2>Why This Matters</h2>
 <p>If you open up the hood of your car, you'll see a mess of complicated cables running between components. In fact, cables are used everywhere – aircraft, data centers, power lines, and even robots themselves. However, while robots often take control of more rigid aspects of assembly, floppy, unpredictable cables often need to be connected by hand.</p>
-<figure><img src="./assets/popularization-draft-v3/image-1.png" alt="Included image 1"></figure>
-<p>Managing cables by hand is not always easy and straightforward. I asked Ryan Bills, a section manager at a facility owned by Texas Instruments, about how a robot that manages cables would be useful to him. He says that such robots would be helpful in decreasing downtime for critical machines that currently need people to fix them. He also mentioned that not only are humans slow, but they make mistakes with cables all the time! Using a robot could actually reduce risk of damaging components in a practical setting.</p>
+<p>Managing cables by hand is not always easy and straightforward. I asked Ryan Bills, a section manager at Texas Instruments, about how a robot that manages cables would be useful to him. He says that such robots would be helpful in decreasing downtime for critical machines that currently need people to fix them. He also mentioned that people aren't just slow, but they make mistakes with cables all the time! Using a robot could actually reduce risk of damaging components in a practical setting.</p>
 </section>
 <section>
 <h2>Practice is Expensive</h2>
-<p>Today's robots increasingly learn the way people do: by practicing. But practicing on real hardware isn't easy.</p>
+<p>Today's robots increasingly learn the way people do: by practicing. But practicing on real hardware isn't easy. One earlier cable-routing project cited by the Carnegie Mellon team needed 1,442 demonstrations, each one guided by a human operator.</p>
 <p>I brought this discussion to Eric Ringger, an associate professor of computer science at Brigham Young University (BYU) who has experience with robots and does work in machine learning. When I asked about his thoughts regarding the training robots by hand, he mentioned that training a machine learning model takes a ton of training data. Supervising all of this training and manually resetting cable tests takes a very long time.</p>
 <p>Ringger also mentioned that training robots on real scenarios can be dangerous. The robots can damage themselves, components they work with, or people involved with training. This is where DeformX comes into play. Instead of training robots using manual testing, DeformX sets up virtual simulations that can teach robots how to use cables.</p>
 </section>
@@ -117,7 +116,7 @@ section:last-of-type{padding-top:26px;border-top:1px solid var(--line)}
 <h2>Looking Correct VS Actually Correct</h2>
 <p>Cable simulations made before this paper often look very convincing to our human eyes, but don't behave like a real cable would. Some simulations use specialized curves to approximate behavior that looks right. Other simulations use a sausage-link structure with a whole bunch of chained segments to approximate a rope.</p>
 <p>Although these methods may appear convincing on the surface, these sorts of simulations can't twist or stretch like real cables do. DeformX, however, uses a newer method called <a class="article-link" href="https://www.cosseratrods.org/" target="_blank" rel="noopener noreferrer">Cosserat rod</a> to simulate cables that act in a realistic manner. Below are some images comparing DeformX's simulation to real life.</p>
-<figure><img src="./assets/popularization-draft-v3/image-2.png" alt="Included image 2"></figure>
+<figure><img src="./assets/popularization-draft-v4/image-1.png" alt="Included image 1"></figure>
 <p>Notice how the simulations DeformX produces don't just look realistic; they line up with real situations. For example, while tying a knot, DeformX produces a similar shape to what reality shows.</p>
 <p>Below is an interactive demo of the aforementioned "sausage link" technique. Try dragging a link on this rope to see how it reacts.</p>
 </section>
@@ -133,7 +132,7 @@ section:last-of-type{padding-top:26px;border-top:1px solid var(--line)}
     <div class="rod-legend"><span><i></i> articulated rod</span><span><i class="fixed"></i> fixed end</span></div>
   </div>
 </div>
-<p>If you hold a midsection of this rope, notice how the links fall at a sharp angle similar to what you would see if you were holding a chain. Even though the sausage link technique might look right, it fails to simulate a cable accurately. However, now try the same thing in the Cosserat rod simulation.</p>
+<p>If you hold a midsection of this rope and drag it to the side, notice how the links fall at a sharp angle similar to what you would see if you were holding a chain. Even though the sausage link technique might look right, it fails to simulate a cable accurately. However, now try the same thing in the Cosserat rod simulation.</p>
 <div class="cosserat-embed" aria-label="Cosserat rod simulation"><div id="cosserat-root"></div></div>
 <p>Notice how cable gradually bends rather than dropping off, similar to how it would look if you were holding a cable.</p>
 <section>
@@ -142,32 +141,25 @@ section:last-of-type{padding-top:26px;border-top:1px solid var(--line)}
 <p>Well, DeformX connects this Cosserat rod physics technique to <a class="article-link" href="https://developer.nvidia.com/isaac/sim" target="_blank" rel="noopener noreferrer">NVIDIA Isaac Sim</a>, a popular robotics software that is commonly used to train real robots. The DeformX researchers created a special intermediate layer to connect the rope simulation with this robotics software.</p>
 <p>This intermediate layer solves many problems. First, the Cosserat rod simulation requires finer-grained time intervals than Issac Sim. This means that for every frame of the Isaac Sim simulation, the Cosserat rod simulation has to run several times. DeformX handles this work, allowing NVIDIA Isaac Sim to cooperate with the Cosserat rod simulation.</p>
 <p>Secondly, DeformX creates a mesh around the rod that looks realistic. If you go back to my Cosserat rod demo, you can see how the segments composing the cable are just long cylinders. But as illustrated by this image, the researchers at DeformX put a natural-looking mesh around the simulation instead of a bunch of cylinders linked together.</p>
-<figure><img src="./assets/popularization-draft-v3/image-3.png" alt="Included image 3"></figure>
+<figure><img src="./assets/popularization-draft-v4/image-2.png" alt="Included image 2"></figure>
+<p>This rigged mesh makes the cable simulation look even more realistic, better preparing robots to interact with real cables.</p>
 </section>
 <section>
 <h2>Results</h2>
 <p>The researchers who created DeformX tested their simulation to train real robots and the results are very promising. In one test, the team used DeformX to generate 36,000 images of wires, each automatically labeled to show where wires are. They then trained Meta's SAM-3 image-recognition AI using those images, which improved its ability to recognize wires in images by 10%. Although the improvement isn't massive, it came from images that people didn't have to label by hand.</p>
 <p>In another test, the researchers trained a robot to hit a target in midair. To train these two robots, they used two methods: DeformX and the sausage link technique I mentioned earlier.</p>
 <p>The image below shows the DeformX simulation on the left and the real robot on the right.</p>
-<figure><img src="./assets/popularization-draft-v3/image-4.png" alt="Included image 4"></figure>
-<p>As you can see, the real scenario matches surprisingly closely with the simulation. See how the line drawn along the tip of the rope matches closely between these two images. In fact, the table below has the data the researchers found when testing this technique. The table shows how far the robot got from hitting the target on average using several trials across a variety of points.</p>
-<table class="results-table">
-<thead><tr><th scope="col"></th><th scope="col">DeformX</th><th scope="col">Sausage link</th></tr></thead>
-<tbody>
-<tr><th scope="row">Target A</th><td>6.6 cm</td><td>15.1 cm</td></tr>
-<tr><th scope="row">Target B</th><td>7.3 cm</td><td>25.9 cm</td></tr>
-<tr><th scope="row">Target C</th><td>5.8 cm</td><td>30.4 cm</td></tr>
-</tbody>
-</table>
+<figure><img src="./assets/popularization-draft-v4/image-3.png" alt="Included image 3"></figure>
+<p>As you can see, the real scenario matches surprisingly closely with the simulation. See how the line drawn along the tip of the rope matches closely between these two images. In fact, the table below has the data the researchers found when testing this technique. The table shows how far the robot got from hitting the target on average using several trials across three practice targets.</p>
+<table class="results-table"><thead><tr><th scope="col"></th><th scope="col">DeformX</th><th scope="col">Sausage link</th></tr></thead><tbody><tr><th scope="row">Target A</th><td>6.6 cm</td><td>15.1 cm</td></tr><tr><th scope="row">Target B</th><td>7.3 cm</td><td>25.9 cm</td></tr><tr><th scope="row">Target C</th><td>5.8 cm</td><td>30.4 cm</td></tr></tbody></table>
 <p>The DeformX training managed to get the robot much closer to the targets than the existing sausage link method on all three targets!</p>
 </section>
 <section>
 <h2>Limitations</h2>
 <p>While the benchmarks we discussed are very promising, they are also limited in scope. The researchers only had these two tests, making it hard to generalize the results. More tests using DeformX are needed to more accurately gauge how useful DefomX is.</p>
 <p>In addition, it isn't clear how DeformX compares to robots that were trained with real cables. It's hard to say whether a robot trained with DeformX would outperform a robot trained by hand.</p>
-<p>Researchers also note that the Cosserat rod rope simulation currently runs on a <a class="article-link" href="https://en.wikipedia.org/wiki/Central_processing_unit" target="_blank" rel="noopener noreferrer">central processing unit</a> (CPU) as opposed to the <a class="article-link" href="https://en.wikipedia.org/wiki/Graphics_processing_unit" target="_blank" rel="noopener noreferrer">graphics processing unit</a> (GPU).</p>
+<p>Researchers also note that the Cosserat rod rope simulation currently runs on a <a class="article-link" href="https://en.wikipedia.org/wiki/Central_processing_unit" target="_blank" rel="noopener noreferrer">central processing unit</a> (CPU) as opposed to the <a class="article-link" href="https://en.wikipedia.org/wiki/Graphics_processing_unit" target="_blank" rel="noopener noreferrer">graphics processing unit</a> (GPU). A GPU can many tasks at the same time, similar to how the demo below shows.</p>
 </section>
-<section>
 <div class="cpu-gpu-demo" id="cpu-gpu-demo" role="group" aria-label="CPU and GPU parallel task comparison">
   <div class="cpu-gpu-banner"><strong>48 independent tasks</strong><span>Illustrative worker counts</span></div>
   <div class="cpu-gpu-panels">
@@ -188,8 +180,7 @@ section:last-of-type{padding-top:26px;border-top:1px solid var(--line)}
   <div class="cpu-gpu-controls"><div><button class="rod-button primary" id="cpu-gpu-run" type="button">Run comparison</button><button class="rod-button" id="cpu-gpu-reset" type="button" disabled>Reset</button></div><span id="cpu-gpu-status" role="status" aria-live="polite">Ready to process 48 tasks.</span></div>
   <p class="cpu-gpu-note">Illustrative counts; actual throughput varies by hardware and workload.</p>
 </div>
-<p>As you can see here, GPUs can run thousands of independent tasks at the same time. This makes them ideal for machine learning. Moving the Cosserat rod simulation to run on a GPU would not only speed up the simulation, but allow it to run on hardware used for machine learning. Moving the Cosserat rod simulation to the GPU is a natural next step for future research.</p>
-</section>
+<p>As you can see here, GPUs can run many independent tasks at the same time. This makes them ideal for machine learning. Moving the Cosserat rod simulation to run on a GPU would not only speed up the simulation, but allow it to run on hardware used for machine learning. Moving the Cosserat rod simulation to the GPU is a natural next step for future research.</p>
 <section>
 <h2>Conclusion</h2>
 <p>While robots won't be automating all cable-related work now, DeformX provides a testing space for robots to train manipulating wires and cables. This could allow for more automation while training robots and more accuracy when robots operate on real products. Now when robots reach for wires, they can know what to expect.</p>
