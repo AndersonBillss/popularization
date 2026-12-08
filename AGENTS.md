@@ -10,7 +10,7 @@ Do not write, rewrite, proofread, correct, paraphrase, summarize, or otherwise a
 
 - `docs/` contains DOCX drafts and generated Markdown/image assets. Use the draft the user identifies, or the newest DOCX when they ask for the latest draft. Keep older drafts unless asked to remove them.
 - `build_markdown.py` converts a DOCX into Markdown and extracts embedded images. By default it chooses the newest DOCX in `docs/`, writes `docs/popularization-draft.md`, and puts image files in `docs/popularization-draft-assets/`.
-- `index.html` is the canonical, hand-maintained blog page. It contains the article layout, embedded images, theme, and the interactive demo. It is not a generated build artifact.
+- `index.html` is the canonical, hand-maintained blog page. It contains the article layout, theme, and interactive demos; site images are stored in the root `assets/` directory. It is not a generated build artifact.
 - `sausage-link-demo.js` implements the sausage-link simulation loaded by `index.html`.
 - `cosserat-rod-demo/` contains the Stable Cosserat solver source and its Vite build; generated browser-ready JS and CSS live in `cosserat-rod-demo/static/`.
 
@@ -22,9 +22,9 @@ This project is deployed as a static GitHub Pages site. Keep the page client-sid
 
 Run `python build_markdown.py` to refresh the Markdown from the newest DOCX. To choose a specific draft, run `python build_markdown.py "docs/Draft Name.docx"`.
 
-When the DOCX changes, update the Markdown as requested, then make only targeted changes to the corresponding article sections in `index.html`. Do not regenerate or replace the whole HTML page from the DOCX: that would discard the hand-maintained layout or interactive work. Preserve embedded images and the script reference to `sausage-link-demo.js`.
+When the DOCX changes, update the Markdown as requested, then make only targeted changes to the corresponding article sections in `index.html`. Do not regenerate or replace the whole HTML page from the DOCX: that would discard the hand-maintained layout or interactive work. Preserve the local image assets and the script reference to `sausage-link-demo.js`.
 
-The DOCX uses two literal markers: `{{interactive Cosserat rod demo}}` refers to the Cosserat rod demo, and `{{interactive sausage-link demo}}` refers to the sausage-link demo. In the HTML, replace each marker with the corresponding demo markup rather than displaying the marker itself.
+The DOCX uses two interactive markers: `{{interactive Cosserat rod demo}}` refers to the Cosserat rod demo, and `{{interactive sausage-link demo}}` refers to the sausage-link demo. In the HTML, replace each marker with the corresponding demo markup rather than displaying the marker itself. Keep `{{Demonstration of CPU vs GPU}}` as literal text until the user asks for a demo.
 
 ## Interactive demo
 
